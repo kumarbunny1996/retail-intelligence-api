@@ -24,7 +24,10 @@ class RetailQuery(BaseModel):
         examples=["Which products have low stock?"],
     )
 
+class RetailInsight(BaseModel):
 
+    answer: StrictStr
+    priority: Priority
 class RetailResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
