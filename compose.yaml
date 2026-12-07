@@ -1,0 +1,29 @@
+services:
+  retail-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: retail-intelligence-api:0.3
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+    mem_limit: 512m
+    cpus: 1.0
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
